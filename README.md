@@ -45,7 +45,7 @@ Model weights, caches, the virtual environment, generated datasets, and results 
 | [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md) | Reproducible calibration, pilot, matrix, resume, and analysis procedure |
 | [Results summary](docs/RESULTS_SUMMARY.md) | Concise foundation, calibration, pilot, and matrix results |
 | [Detailed H200 report](docs/H200_EXPERIMENT_REPORT.md) | Provenance, metrics, interpretation, and limitations for the completed primary run |
-| [Report template](docs/REPORT_TEMPLATE.md) | Reusable reporting structure for a future run |
+| [Project report](docs/PROJECT_REPORT.md) | Concise methodology, multi-seed evaluation, limitations, ethics, and AI-use disclosure |
 
 ---
 
@@ -170,7 +170,7 @@ DEVELOPMENT_PREDICTOR="$PWD/results/calibration-<job-id>/model/predictor.json" \
 sbatch --account=YOUR_ACCOUNT scripts/scheduler_matrix.slurm
 ```
 
-Each policy receives the same trace hash, seed, token budget, server constraints, cache reset, and accepted predictor. `matrix-summary.json` reports question latency, engine admission wait, throughput, failures, cache telemetry, GPU prefill timing, calibration fallback/coverage, accuracy, dependency decisions, unlock counts, and fairness-cycle errors. The matrix is an experiment, not a claim that dependency-aware scheduling improves performance. The full, resume-safe procedure and final reporting template are in [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) and [`docs/REPORT_TEMPLATE.md`](docs/REPORT_TEMPLATE.md).
+Each policy receives the same trace hash, seed, token budget, server constraints, cache reset, and accepted predictor. `matrix-summary.json` reports question latency, engine admission wait, throughput, failures, cache telemetry, GPU prefill timing, calibration fallback/coverage, accuracy, dependency decisions, unlock counts, and fairness-cycle errors. The matrix is an experiment, not a claim that dependency-aware scheduling improves performance. The full resume-safe procedure is in [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md), and the completed results are in [`docs/H200_EXPERIMENT_REPORT.md`](docs/H200_EXPERIMENT_REPORT.md).
 
 ---
 

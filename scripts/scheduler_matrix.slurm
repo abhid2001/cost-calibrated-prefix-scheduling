@@ -46,6 +46,14 @@ for POLICY in fcfs k-lpm calibrated dependency-aware; do
     printf 'Reusing completed matrix policy %s\n' "$POLICY"
     continue
   fi
+  if [[ -f "$RUN/failed-run.json" ]]; then
+    ATTEMPT="$RUN/failed-attempt-$(date -u +%Y%m%dT%H%M%SZ)"
+    mkdir "$ATTEMPT"
+    for artifact in "$RUN"/*; do
+      [[ "$artifact" == "$ATTEMPT" ]] || mv "$artifact" "$ATTEMPT/"
+    done
+    printf 'Archived failed policy attempt at %s\n' "$ATTEMPT"
+  fi
   if start_live_server "$POLICY" "$RUN"; then :; else status=$?; "$PY" scripts/record_run.py --out "$RUN/failed-run.json" --kind matrix-policy --status failed --config configs/foundation.json --trace "$TRACE" --hardware "$OUT/gpu.csv" --policy "$POLICY" --max-new-tokens "$MAX_NEW" --note 'Server startup failed; previous completed policies remain reusable.'; exit "$status"; fi
   if curl -fsS -X POST "$URL/flush_cache" > "$RUN/cache-reset.json"; then :; else status=$?; stop_live_server; "$PY" scripts/record_run.py --out "$RUN/failed-run.json" --kind matrix-policy --status failed --config configs/foundation.json --trace "$TRACE" --hardware "$OUT/gpu.csv" --policy "$POLICY" --max-new-tokens "$MAX_NEW" --note 'Cache reset failed; previous completed policies remain reusable.'; exit "$status"; fi
   ARGS=(--trace "$TRACE" --labels data/evaluation_labels.jsonl --url "$URL" --out "$RUN/workload" --workers "${MATRIX_WORKERS:-32}" --max-new-tokens "$MAX_NEW" --admission-log "$PREFIX_ADMISSION_LOG" --require-live-admissions --require-stream-telemetry)

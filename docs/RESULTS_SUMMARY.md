@@ -2,6 +2,8 @@
 
 Primary platform: one Slurm-visible NVIDIA H200 NVL MIG `3g.71gb` device (71,424 MiB), SGLang `0.5.10.post1`, Qwen2.5-7B-Instruct, GSM8K, and a fixed 512-token generation budget.
 
+**Update:** The single-seed matrix below is retained as historical validation evidence. The final comparison now uses three frozen trace seeds with an expanded accepted predictor; see [PROJECT_REPORT.md](PROJECT_REPORT.md) for the aggregate results and confidence intervals.
+
 ## Foundation validation
 
 Foundation run `36426401` loaded the pinned model and completed a fresh request. A matching-prefix request reported 1,530 cached tokens, demonstrating live KV-cache reuse. Direct completed 10/10 development questions and CoT completed 8/10 under the earlier 256-token foundation smoke budget; the final pilot and matrix use the corrected 512-token budget and terminal-LaTex answer parsing.
