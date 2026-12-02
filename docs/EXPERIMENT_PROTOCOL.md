@@ -30,7 +30,7 @@ The matrix validates every workload before marking it complete. If a later polic
 
 ## 6. Analysis and reporting
 
-Run `scripts/analyze_matrix.py` only after all four policy validations pass. Report the values in `docs/REPORT_TEMPLATE.md`, including failures and fallback counts. Treat a missing metric as missing; do not replace engine admission wait or GPU prefill time with client latency.
+Run `scripts/analyze_matrix.py` only after all four policy validations pass. Report failures and fallback counts alongside the primary metrics. Treat a missing metric as missing; do not replace engine admission wait or GPU prefill time with client latency.
 
 ## Limitations
 

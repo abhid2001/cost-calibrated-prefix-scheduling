@@ -62,7 +62,7 @@ class Request:
 
 
 NUMBER = re.compile(r'(?<![\w.])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\w])')
-FINAL = re.compile(r'(?:final\s+answer\s*[:=]|####)\s*([^\n]+)', re.I)
+FINAL = re.compile(r'(?:final\s+answer\s*(?:is\s*)?[:=]|####)\s*([^\n]+)', re.I)
 # '\boxed{ 31 }' => '31'
 BOXED = re.compile(r'\\boxed\s*\{\s*([^{}]+?)\s*\}', re.I)
 

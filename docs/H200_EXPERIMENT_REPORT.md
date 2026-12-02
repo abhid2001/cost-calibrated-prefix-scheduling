@@ -1,6 +1,6 @@
 # H200 `3g.71gb` Experiment Report
 
-This filled report follows [`REPORT_TEMPLATE.md`](REPORT_TEMPLATE.md). It reports the completed primary H200 run only; historical A100 MIG smoke runs are not included.
+This report covers the completed primary H200 run only; historical A100 MIG smoke runs are not included.
 
 ## Provenance
 

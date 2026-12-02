@@ -15,6 +15,7 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(r.finished_at,'c')
     def test_answers(self):
         self.assertEqual(parse_answer('steps\nFinal answer: -1,234.50'), '-1234.5')
+        self.assertEqual(parse_answer('Therefore, the final answer is: 16.'), '16')
         self.assertEqual(parse_answer('#### 0'), '0')
         self.assertEqual(parse_answer('Therefore, the result is \\boxed{142}.'), '142')
         self.assertIsNone(parse_answer('\\boxed{1 or 2}'))
