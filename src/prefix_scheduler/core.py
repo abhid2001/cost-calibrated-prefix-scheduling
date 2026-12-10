@@ -15,11 +15,11 @@ def now():
 
 @dataclasses.dataclass
 class Request:
-    question_id: str
-    request_id: str
-    stage: str
+    question_id: str   
+    request_id: str  
+    stage: str  
     question_arrival: str
-    created_at: str
+    created_at: str 
     # parent_ids: request_ids that must complete before this request can run (edges of the question's DAG)
     parent_ids: list = dataclasses.field(default_factory=list)
     status: str = 'blocked'
@@ -65,7 +65,6 @@ NUMBER = re.compile(r'(?<![\w.])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\w]
 FINAL = re.compile(r'(?:final\s+answer\s*(?:is\s*)?[:=]|####)\s*([^\n]+)', re.I)
 # '\boxed{ 31 }' => '31'
 BOXED = re.compile(r'\\boxed\s*\{\s*([^{}]+?)\s*\}', re.I)
-
 def normalize_number(text):
     # ' $1,234.50 ' => '1234.5'   |   '18.00' => '18'   |   '-0' => '0'   |   '18 apples' => None
     """Return a canonical decimal string only for one whole numeric value."""
@@ -90,6 +89,8 @@ def parse_answer(text):
 
 def prompt_for(question, mode):
     # picks the direct/CoT instruction, requires 'Final answer: <number>', returns [system, user] messages
+    # direct and CoT involve a single LLM call; self-consistency samples multiple CoT outputs and counts as 3 LLM calls; ToT is a multi-stage DAG with candidate generation/evaluation/final synthesis
+    # Self-Consistency: 3 LLM calls, ToT: 5 LLM calls (2 candidate generation, 2 candidate evaluation, 1 final synthesis)
     if mode == 'direct':
         instruction = 'Answer the math question directly without explaining your work.'
     elif mode == 'cot':
@@ -135,6 +136,7 @@ def generate(url, input_ids, sampling_params, timeout=300, record=None, rid=None
     last = None
     metadata = {}
     # read streamed chunks: reject bad JSON/errors, merge meta_info, stamp first_token_at, keep the last (full) text
+    #errors include: UnicodeDecodeError, JSONDecodeError, malformed streaming event, engine error, stream ended without any output chunk
     with urllib.request.urlopen(request, timeout=timeout) as response:
         for raw in response:
             line = raw.decode('utf-8').strip()

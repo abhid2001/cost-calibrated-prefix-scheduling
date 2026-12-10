@@ -133,7 +133,7 @@ def release(graph):
                 changed = True
             elif all(parent.status == 'completed' for parent in parents):
                 request.transition('ready')
-                ready.append(request)
+                ready.append(request)s
                 changed = True
     return ready, failed
 

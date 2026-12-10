@@ -55,8 +55,8 @@ class LiveAdmission:
     def order(self, queue, match):
         # Scores every waiting request and sorts SGLang's queue in place (best first); admits nothing itself.
         # slot 0 or fcfs => oldest | k-lpm => cached/length | calibrated => predicted_ms | dependency-aware => predicted_ms + bonus*unlocks
-        #if the slot>0, then we prefer predicred prefill time as a metric over the baseline (klpm,i.e, cached/length).
-        #If the predicted prefill of any request is unknown, we fallback and resort to an order on the basis of our baseline (klpm,i.e, cached/length)
+        # One mode per run; slots 1..k-1 all use that run's mode (slot 0 is always oldest).
+        # In calibrated/dependency-aware runs, if any request's prediction is unknown, that decision falls back to k-LPM (cached/length).
         for req in queue:
             if req.rid not in self.age:
                 self.age[req.rid] = time.monotonic_ns()
